@@ -1,0 +1,7 @@
+{
+  "$schema": "./schemas/manifest.schema.json",
+  "formatVersion": 1,
+  "release": "0.1.0-draft.1",
+  "status": "draft",
+  "artifacts": []
+}
