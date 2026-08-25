@@ -53,6 +53,13 @@ check. It safely identifies clear talent pools, empty career-site shells, and
 short application-only pages. Other pages continue to model classification;
 the deterministic check does not try to recognize every possible page.
 
+After a page is confirmed as one specific job, the app checks its JSON-LD
+`JobPosting` data. It locks title and company values only when one reliable
+record is selected and the exact value also appears in the captured page text.
+The local model receives those locked values but cannot rewrite them. Missing,
+hidden, or ambiguous values remain unset and continue through normal local
+processing.
+
 The local app does not invent company IDs. It first asks Spider to resolve the
 canonical company. Spider returns the organization fields that the app places
 in the job draft. Spider verifies those fields again when it receives the

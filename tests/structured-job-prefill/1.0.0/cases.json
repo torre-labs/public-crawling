@@ -1,0 +1,101 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "lever-flex-keeps-exact-brand-name",
+      "sourceDocument": {
+        "sourceUrl": "https://jobs.example/Flex/software-engineer",
+        "rawText": "Flex - Software Engineer\nSoftware Engineer\nRemote / Colombia\nFlexbase Technologies Inc.",
+        "structuredData": [
+          {
+            "@type": "JobPosting",
+            "url": "https://jobs.example/Flex/software-engineer",
+            "title": "Software Engineer",
+            "hiringOrganization": {"@type": "Organization", "name": "Flex"}
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": "1.0.0",
+        "source": "json_ld_job_posting",
+        "lockedFields": {"title": "Software Engineer", "companyName": "Flex"},
+        "evidence": {"title": "Software Engineer", "companyName": "Flex"}
+      }
+    },
+    {
+      "id": "jobposting-inside-graph-and-type-array",
+      "sourceDocument": {
+        "sourceUrl": "https://example.com/jobs/data-engineer",
+        "rawText": "Data Engineer\nAcme\nBuild data products.",
+        "structuredData": [
+          {
+            "@graph": [
+              {"@type": "Organization", "name": "Acme"},
+              {
+                "@type": ["Thing", "JobPosting"],
+                "url": "https://example.com/jobs/data-engineer",
+                "title": "Data Engineer",
+                "hiringOrganization": {"name": "Acme"}
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": "1.0.0",
+        "source": "json_ld_job_posting",
+        "lockedFields": {"title": "Data Engineer", "companyName": "Acme"},
+        "evidence": {"title": "Data Engineer", "companyName": "Acme"}
+      }
+    },
+    {
+      "id": "matching-url-selects-one-related-record",
+      "sourceDocument": {
+        "sourceUrl": "https://example.com/jobs/backend",
+        "rawText": "Backend Engineer\nNorthwind",
+        "structuredData": [
+          {"@type": "JobPosting", "url": "https://example.com/jobs/frontend", "title": "Frontend Engineer"},
+          {
+            "@type": "JobPosting",
+            "url": "https://example.com/jobs/backend",
+            "title": "Backend Engineer",
+            "hiringOrganization": {"name": "Northwind"}
+          }
+        ]
+      },
+      "expected": {
+        "schemaVersion": "1.0.0",
+        "source": "json_ld_job_posting",
+        "lockedFields": {"title": "Backend Engineer", "companyName": "Northwind"},
+        "evidence": {"title": "Backend Engineer", "companyName": "Northwind"}
+      }
+    },
+    {
+      "id": "ambiguous-jobposting-records-produce-no-prefill",
+      "sourceDocument": {
+        "sourceUrl": "https://example.com/jobs",
+        "rawText": "Engineer\nDesigner",
+        "structuredData": [
+          {"@type": "JobPosting", "title": "Engineer"},
+          {"@type": "JobPosting", "title": "Designer"}
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "structured-value-missing-from-visible-text-is-not-trusted",
+      "sourceDocument": {
+        "sourceUrl": "https://example.com/jobs/hidden",
+        "rawText": "Open role\nApply now",
+        "structuredData": [
+          {
+            "@type": "JobPosting",
+            "title": "Hidden Engineer",
+            "hiringOrganization": {"name": "Hidden Company"}
+          }
+        ]
+      },
+      "expected": null
+    }
+  ]
+}

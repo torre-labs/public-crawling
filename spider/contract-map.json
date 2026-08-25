@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "mappings": [
     {
       "id": "opportunity-draft-prompt",
@@ -49,6 +49,18 @@
         "description: responsibilitiesContent",
         "private normalizePlaceForValidation(",
         "private normalizeCompensationDetailCode("
+      ]
+    },
+    {
+      "id": "structured-job-prefill-runtime",
+      "publicPath": "rules/structured-job-prefill/1.0.0.json",
+      "spiderPath": "experiments/personal-crawling-model-benchmark/contract_validation.py",
+      "mode": "tokens",
+      "requiredTokens": [
+        "def structured_job_prefill(",
+        "def apply_structured_prefill(",
+        "lockedFields",
+        "value in raw_text"
       ]
     },
     {

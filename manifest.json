@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.2.0-draft.2",
+  "release": "0.3.0-draft.1",
   "status": "draft",
   "artifacts": [
     {
@@ -17,6 +17,27 @@
       "version": "1.0.0",
       "path": "schemas/source-document/1.0.0.schema.json",
       "sha256": "fd6d3bde3cf7bfb5a1ace63e9f949e895aca56766dfa2b0daeeb0d0d36644730"
+    },
+    {
+      "id": "structured-job-prefill",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/structured-job-prefill/1.0.0.schema.json",
+      "sha256": "f070f91436bdd8b4f3c132773446f6c22b47693f8e470448afd4fe87f8940864"
+    },
+    {
+      "id": "structured-job-prefill-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/structured-job-prefill/1.0.0.json",
+      "sha256": "9232f78ddf74f265e3f4f8fff625b59ae5396b10eef1e0e2e32b8281bfee0334"
+    },
+    {
+      "id": "structured-job-prefill-tests",
+      "type": "test",
+      "version": "1.0.0",
+      "path": "tests/structured-job-prefill/1.0.0/cases.json",
+      "sha256": "4d108b0b30ad5711b4e3b734f47218e92376a0e9241a0420782687163bf8cfae"
     },
     {
       "id": "field-evidence",
@@ -161,9 +182,9 @@
     {
       "id": "spider-contract-map",
       "type": "rule",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "path": "spider/contract-map.json",
-      "sha256": "36f235d5a11bbc9cb1d08d8e7b5f699088af9b63ba4369e94ccca11535cd4adb"
+      "sha256": "2ca1e13a59c95582e83682b0423a11d8477a0074302fefe2da1f8d3f2db38580"
     }
   ]
 }

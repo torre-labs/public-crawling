@@ -8,6 +8,7 @@ what remains owned only by Torre's servers.
 - the cleaned source document sent by a local app;
 - the distinction between a real job, a listing, a talent pool, a form, and an
   unusable page;
+- exact title and company prefill from visible JSON-LD `JobPosting` data;
 - Spider's current job-draft structure and its local-model instructions;
 - Spider's current LLM company-extraction structure and instructions;
 - the normalized portable company fields and Torre organization draft;

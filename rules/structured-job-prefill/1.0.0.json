@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "inputSchema": "source-document/1.0.0",
+  "outputSchema": "structured-job-prefill/1.0.0",
+  "runsAfterPageClassification": true,
+  "requiredPageType": "specific_job",
+  "recordSelection": {
+    "acceptedType": "JobPosting",
+    "typeMayBeStringOrArray": true,
+    "traverseTopLevelArrays": true,
+    "traverseGraphArrays": true,
+    "preferSingleRecordWhoseUrlMatchesSourceUrl": true,
+    "fallbackRequiresExactlyOneJobPostingRecord": true,
+    "ambiguousResult": null
+  },
+  "fields": {
+    "title": {
+      "sourcePath": "title",
+      "targetField": "title"
+    },
+    "companyName": {
+      "sourcePath": "hiringOrganization.name",
+      "targetField": "companyName"
+    }
+  },
+  "evidence": {
+    "valueMustAppearExactlyInRawText": true,
+    "caseSensitive": true,
+    "trimOuterWhitespaceBeforeMatching": true,
+    "missingExactMatch": "leave_field_unset"
+  },
+  "modelBoundary": {
+    "doNotSendStructuredDataToModel": true,
+    "sendLockedFieldsWithModelInput": true,
+    "lockedFieldsCannotBeChangedByModel": true,
+    "modelProcessesOnlyMissingOrUnlockedFields": true
+  },
+  "safety": {
+    "structuredDataCannotChangePageClassification": true,
+    "noReliableFields": null,
+    "finalSubmissionStillRequiresDeterministicValidation": true
+  }
+}

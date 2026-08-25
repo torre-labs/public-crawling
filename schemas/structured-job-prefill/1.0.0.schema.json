@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/structured-job-prefill/1.0.0.schema.json",
+  "title": "Structured Job Prefill 1.0.0",
+  "oneOf": [
+    {"type": "null"},
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": "1.0.0"},
+        "source": {"const": "json_ld_job_posting"},
+        "lockedFields": {
+          "type": "object",
+          "properties": {
+            "title": {"type": "string", "minLength": 1},
+            "companyName": {"type": "string", "minLength": 1}
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "title": {"type": "string", "minLength": 1},
+            "companyName": {"type": "string", "minLength": 1}
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      },
+      "required": ["schemaVersion", "source", "lockedFields", "evidence"],
+      "additionalProperties": false
+    }
+  ]
+}
