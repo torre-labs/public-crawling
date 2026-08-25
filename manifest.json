@@ -1,15 +1,29 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.1.0-draft.2",
+  "release": "0.2.0-draft.1",
   "status": "draft",
   "artifacts": [
+    {
+      "id": "manifest-schema",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/manifest.schema.json",
+      "sha256": "4ad820716f4316ca5c233b41ee4106528eb597d980ee37759cba11f7f715895c"
+    },
     {
       "id": "source-document",
       "type": "schema",
       "version": "1.0.0",
       "path": "schemas/source-document/1.0.0.schema.json",
       "sha256": "fd6d3bde3cf7bfb5a1ace63e9f949e895aca56766dfa2b0daeeb0d0d36644730"
+    },
+    {
+      "id": "field-evidence",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/field-evidence/1.0.0.schema.json",
+      "sha256": "36ab0c207ac0c8642c3e8950b8198ae5a5dd9a524c1383cac2e5d66448e914ef"
     },
     {
       "id": "page-classification",
@@ -38,6 +52,111 @@
       "version": "1.0.0",
       "path": "tests/page-classification/1.0.0/cases.json",
       "sha256": "bb7e9ca6bb82c9629209a0eed82a06e6d4f578a906239487ba64be98bfbeb3f6"
+    },
+    {
+      "id": "opportunity-draft",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/opportunity-draft/1.0.0.schema.json",
+      "sha256": "9584cff147cdcb3aab7cfd36f0aef4911b6890bc9872cce3e90ca847f7d08b38"
+    },
+    {
+      "id": "opportunity-draft-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/opportunity-draft/1.0.0.json",
+      "sha256": "212b2783b3eff77f58877bf68003ef17ab3c45b62f530ee8183b4696d964d02e"
+    },
+    {
+      "id": "opportunity-draft-prompt",
+      "type": "prompt",
+      "version": "1.0.0",
+      "path": "prompts/opportunity-draft/1.0.0.md",
+      "sha256": "3ec16b305d92a653ae6ec7c165e5e5f6c2efefa5709ce74868bb780119622a08"
+    },
+    {
+      "id": "company-enrichment-extraction",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/company-enrichment-extraction/1.0.0.schema.json",
+      "sha256": "6b9676e8d607cbb2ff9213a11f1f819f4462355f6d3225a1af9292c8db04ee94"
+    },
+    {
+      "id": "company-enrichment-draft",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/company-enrichment-draft/1.0.0.schema.json",
+      "sha256": "0a94896a71136699b7b554baa473dfb97ec5c85a2135ce5754cdccae9c642094"
+    },
+    {
+      "id": "company-enrichment-fields",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/company-enrichment-fields/1.0.0.schema.json",
+      "sha256": "f45824f0cfa83744830a4947e145d49bf7672ae0924c4802c342953eb9c194ad"
+    },
+    {
+      "id": "company-enrichment-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/company-enrichment/1.0.0.json",
+      "sha256": "7de88b1f78bf57e30f3256322ffafeec2da79948b8b4cfea0db81447a01f37f1"
+    },
+    {
+      "id": "company-enrichment-system-prompt",
+      "type": "prompt",
+      "version": "1.1.0",
+      "path": "prompts/company-enrichment/system-1.1.0.md",
+      "sha256": "89414907655a9314042d2da86e41c34f6f1a224ca66d677db2b99b914a3530fc"
+    },
+    {
+      "id": "company-enrichment-user-prompt",
+      "type": "prompt",
+      "version": "1.1.0",
+      "path": "prompts/company-enrichment/user-1.1.0.md",
+      "sha256": "013665031cecdc8966a6ff58b74dfc302738023a1b23242187120c410a5c58ac"
+    },
+    {
+      "id": "torre-organization-draft",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/torre-organization-draft/1.0.0.schema.json",
+      "sha256": "3fb98a019375417dc83bdc663d98a77ea15da5c2790afc6164e76c9b5140f042"
+    },
+    {
+      "id": "torre-organization-draft-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/torre-organization-draft/1.0.0.json",
+      "sha256": "470bb62b8479171352bce5e50c6b94a3655406875de5fb9769e09cec69369b74"
+    },
+    {
+      "id": "personal-crawling-submission",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/personal-crawling-submission/1.0.0.schema.json",
+      "sha256": "6f6d8cd0f0ea91390c88922735132a5edfe1ab17b44e790f53a41170447ad70a"
+    },
+    {
+      "id": "personal-crawling-submission-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/personal-crawling-submission/1.0.0.json",
+      "sha256": "ac1294b8fd59ba6fc64bc3318337144636716e372fca9fb0ff62280116cfe20f"
+    },
+    {
+      "id": "processing-contract-tests",
+      "type": "test",
+      "version": "1.0.0",
+      "path": "tests/processing-contracts/1.0.0/cases.json",
+      "sha256": "01a5e74f4c86c1cf15fd1c4abfb01434beb51ad099f6e850114b74d98e8f8d9d"
+    },
+    {
+      "id": "spider-contract-map",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "spider/contract-map.json",
+      "sha256": "36f235d5a11bbc9cb1d08d8e7b5f699088af9b63ba4369e94ccca11535cd4adb"
     }
   ]
 }

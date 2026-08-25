@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "id": "opportunity-draft-prompt",
+      "publicPath": "prompts/opportunity-draft/1.0.0.md",
+      "spiderPath": "src/crawling/prompts/crawling-opportunity-draft-v1.prompt.md",
+      "mode": "exact"
+    },
+    {
+      "id": "company-enrichment-system-prompt",
+      "publicPath": "prompts/company-enrichment/system-1.1.0.md",
+      "spiderPath": "src/shared/prompts/llm-extraction-system.prompt.md",
+      "mode": "exact"
+    },
+    {
+      "id": "company-enrichment-user-prompt",
+      "publicPath": "prompts/company-enrichment/user-1.1.0.md",
+      "spiderPath": "src/shared/prompts/llm-extraction-user.prompt.md",
+      "mode": "exact"
+    },
+    {
+      "id": "opportunity-draft-structure",
+      "publicPath": "schemas/opportunity-draft/1.0.0.schema.json",
+      "spiderPath": "src/posting/interfaces.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "export interface OpportunityDraft",
+        "objective: string",
+        "description: string",
+        "employmentType: OpportunityEmploymentType",
+        "languages: OpportunityDraftLanguage[]",
+        "place: OpportunityDraftPlace",
+        "details: OpportunityDraftDetailBlock[]",
+        "agreement: OpportunityDraftAgreement",
+        "compensation: OpportunityDraftCompensation",
+        "commitment: OpportunityDraftCommitment",
+        "timezones: string[]",
+        "organizations: OpportunityOrganization[]"
+      ]
+    },
+    {
+      "id": "opportunity-draft-normalization",
+      "publicPath": "rules/opportunity-draft/1.0.0.json",
+      "spiderPath": "src/posting/job-pipeline.service.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "private normalizeOpportunityDraft(",
+        "description: responsibilitiesContent",
+        "private normalizePlaceForValidation(",
+        "private normalizeCompensationDetailCode("
+      ]
+    },
+    {
+      "id": "company-enrichment-normalization",
+      "publicPath": "rules/company-enrichment/1.0.0.json",
+      "spiderPath": "src/enrichment/providers/llm-extraction.provider.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "const CONFIDENCE_THRESHOLD = 0.6",
+        "score >= CONFIDENCE_THRESHOLD",
+        "considerField('main_website_url', 'domain'",
+        "private normalizeUrl("
+      ]
+    },
+    {
+      "id": "company-enrichment-fields",
+      "publicPath": "schemas/company-enrichment-fields/1.0.0.schema.json",
+      "spiderPath": "src/enrichment/interfaces/enrichment.interface.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "export interface EnrichableFields",
+        "name?: string",
+        "domain?: string | null",
+        "description?: string",
+        "industry?: string",
+        "company_size?: string",
+        "headquarters?: string",
+        "linkedin_url?: string",
+        "full_address?: string",
+        "latitude?: number",
+        "careers_page_url?: string",
+        "ats_name?: string"
+      ]
+    },
+    {
+      "id": "torre-organization-draft-structure",
+      "publicPath": "schemas/torre-organization-draft/1.0.0.schema.json",
+      "spiderPath": "src/shared/interfaces/index.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "export interface TorreOrganizationPayload",
+        "name: string",
+        "websiteUrl?: string | null",
+        "identifierLink?: string | null",
+        "picture?: string | null",
+        "about?: string | null",
+        "size?: number | string | null",
+        "socialNetworks?: Array<{ name: string; address: string }>",
+        "flags?: {"
+      ]
+    },
+    {
+      "id": "torre-organization-draft-normalization",
+      "publicPath": "rules/torre-organization-draft/1.0.0.json",
+      "spiderPath": "src/enrichment/services/torre-publisher.service.ts",
+      "mode": "tokens",
+      "requiredTokens": [
+        "private buildOrganizationPayload(",
+        "private resolveWebsiteUrl(",
+        "private resolveIdentifierLink(",
+        "private normalizeCompanySize(",
+        "private resolvePublicationPicture("
+      ]
+    }
+  ]
+}

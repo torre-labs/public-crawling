@@ -1,0 +1,160 @@
+{
+  "validSubmission": {
+    "contractVersion": "1.0.0",
+    "submissionId": "123e4567-e89b-12d3-a456-426614174000",
+    "createdAt": "2026-08-25T12:00:00Z",
+    "manifestRelease": "0.2.0-draft.1",
+    "artifactVersions": {
+      "opportunity-draft": "1.0.0",
+      "company-enrichment-draft": "1.0.0"
+    },
+    "jobDocument": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/backend-engineer",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Backend Engineer\nBuild APIs in Python.\nRemote anywhere.",
+      "contentHash": "2869fa7998fdbdc8e530f2c56d7f64de7630632ddc78d1db47e31ee7115aa4f5",
+      "blocks": [
+        {"id": "job-title", "kind": "heading", "text": "Backend Engineer"},
+        {"id": "job-work", "kind": "section", "text": "Build APIs in Python."},
+        {"id": "job-place", "kind": "section", "text": "Remote anywhere."}
+      ],
+      "structuredData": []
+    },
+    "pageClassification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Backend Engineer",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "job-title", "quote": "Backend Engineer", "start": 0, "end": 16},
+        {"field": "responsibilities", "blockId": "job-work", "quote": "Build APIs in Python.", "start": 0, "end": 21}
+      ]
+    },
+    "companyDocuments": [
+      {
+        "schemaVersion": "1.0.0",
+        "sourceUrl": "https://acme.example/about",
+        "capturedAt": "2026-08-25T12:00:00Z",
+        "rawText": "Acme builds payroll software.\nWebsite: https://acme.example\nHeadquarters: Bogotá, Colombia.",
+        "contentHash": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d",
+        "blocks": [
+          {"id": "company-description", "kind": "paragraph", "text": "Acme builds payroll software."},
+          {"id": "company-website", "kind": "paragraph", "text": "Website: https://acme.example"},
+          {"id": "company-location", "kind": "paragraph", "text": "Headquarters: Bogotá, Colombia."}
+        ],
+        "structuredData": []
+      }
+    ],
+    "companyEnrichment": {
+      "extraction": {
+        "name": "Acme",
+        "main_website_url": "https://acme.example",
+        "linkedin_url": null,
+        "twitter_url": null,
+        "facebook_url": null,
+        "headquarters": "Bogotá, Colombia",
+        "industry": null,
+        "company_size": null,
+        "description": "Acme builds payroll software.",
+        "confidence_scores": {
+          "name": 0.9,
+          "main_website_url": 1,
+          "linkedin_url": 0,
+          "twitter_url": 0,
+          "facebook_url": 0,
+          "headquarters": 0.95,
+          "industry": 0,
+          "company_size": 0,
+          "description": 1
+        }
+      },
+      "normalizedFields": {
+        "name": "Acme",
+        "domain": "acme.example",
+        "description": "Acme builds payroll software.",
+        "headquarters": "Bogotá, Colombia",
+        "website": "https://acme.example"
+      },
+      "organizationDraft": {
+        "name": "Acme",
+        "websiteUrl": "https://acme.example",
+        "identifierLink": "https://acme.example",
+        "about": "Acme builds payroll software.",
+        "flags": {"serviceType": "free"}
+      },
+      "evidence": [
+        {"fieldPath": "name", "documentHash": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d", "blockId": "company-description", "quote": "Acme", "start": 0, "end": 4},
+        {"fieldPath": "main_website_url", "documentHash": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d", "blockId": "company-website", "quote": "https://acme.example", "start": 9, "end": 29},
+        {"fieldPath": "headquarters", "documentHash": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d", "blockId": "company-location", "quote": "Bogotá, Colombia", "start": 14, "end": 30},
+        {"fieldPath": "description", "documentHash": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d", "blockId": "company-description", "quote": "Acme builds payroll software.", "start": 0, "end": 29}
+      ]
+    },
+    "opportunityDraft": {
+      "objective": "Backend Engineer",
+      "description": "Build APIs in Python.",
+      "locale": "en",
+      "employmentType": "employee",
+      "languages": [
+        {"code": "en", "name": "English", "fluency": "fully-fluent"}
+      ],
+      "place": {
+        "remote": true,
+        "anywhere": true,
+        "timezone": false,
+        "locationType": "remote_anywhere",
+        "location": []
+      },
+      "details": [
+        {"code": "responsibilities", "content": "Build APIs in Python."}
+      ],
+      "agreement": {"type": "to-be-defined", "currencyTaxes": ""},
+      "compensation": {
+        "code": "to-be-agreed",
+        "currency": null,
+        "minAmount": null,
+        "maxAmount": null,
+        "periodicity": null,
+        "visible": false,
+        "estimate": false,
+        "negotiable": false
+      },
+      "commitment": {"code": "full-time", "hours": 40},
+      "timezones": [],
+      "organizations": [
+        {"id": 42, "code": 42, "name": "Acme", "size": 50, "professionalHeadline": null}
+      ]
+    },
+    "jobEvidence": [
+      {"fieldPath": "objective", "documentHash": "2869fa7998fdbdc8e530f2c56d7f64de7630632ddc78d1db47e31ee7115aa4f5", "blockId": "job-title", "quote": "Backend Engineer", "start": 0, "end": 16},
+      {"fieldPath": "description", "documentHash": "2869fa7998fdbdc8e530f2c56d7f64de7630632ddc78d1db47e31ee7115aa4f5", "blockId": "job-work", "quote": "Build APIs in Python.", "start": 0, "end": 21},
+      {"fieldPath": "place", "documentHash": "2869fa7998fdbdc8e530f2c56d7f64de7630632ddc78d1db47e31ee7115aa4f5", "blockId": "job-place", "quote": "Remote anywhere.", "start": 0, "end": 16}
+    ]
+  },
+  "invalidCases": [
+    {
+      "id": "description-does-not-match-details",
+      "set": {"path": "opportunityDraft.description", "value": "Invented work"},
+      "expectedErrors": ["opportunity.description_mismatch"]
+    },
+    {
+      "id": "remote-anywhere-has-country-restriction",
+      "set": {"path": "opportunityDraft.place.anywhere", "value": false},
+      "expectedErrors": ["opportunity.invalid_place"]
+    },
+    {
+      "id": "evidence-quote-does-not-match",
+      "set": {"path": "jobEvidence.0.quote", "value": "Frontend Engineer"},
+      "expectedErrors": ["evidence.quote_mismatch"]
+    },
+    {
+      "id": "accepted-company-field-has-no-evidence",
+      "remove": {"path": "companyEnrichment.evidence.3"},
+      "expectedErrors": ["company.missing_evidence"]
+    },
+    {
+      "id": "organization-name-does-not-match-normalized-company",
+      "set": {"path": "companyEnrichment.organizationDraft.name", "value": "Another company"},
+      "expectedErrors": ["company.organization_name_mismatch"]
+    }
+  ]
+}

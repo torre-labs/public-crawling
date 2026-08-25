@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "source": "Spider Posting normalizeOpportunityDraft",
+  "invariants": {
+    "descriptionEqualsDetailsContent": true,
+    "details": {
+      "exactlyOne": true,
+      "code": "responsibilities"
+    },
+    "place": {
+      "remote_anywhere": {"remote": true, "anywhere": true, "timezone": false, "locationCount": 0, "timezoneCount": 0},
+      "remote_countries": {"remote": true, "anywhere": false, "timezone": false, "minimumLocations": 1, "timezoneCount": 0},
+      "remote_timezones": {"remote": true, "anywhere": false, "timezone": true, "locationCount": 0, "timezoneCount": 2},
+      "hybrid": {"remote": true, "anywhere": false, "timezone": false, "minimumLocations": 1, "timezoneCount": 0},
+      "physical_location": {"remote": false, "anywhere": false, "timezone": false, "minimumLocations": 1, "timezoneCount": 0}
+    },
+    "compensation": {
+      "amountRequiresExplicitCurrencyEvidence": true,
+      "to-be-agreed": {"currency": null, "minAmount": null, "maxAmount": null, "periodicity": null},
+      "fixed": {"minimumRequired": true, "maximumMustBeNull": true},
+      "range": {"minimumRequired": true, "maximumRequired": true, "maximumAtLeastMinimum": true}
+    },
+    "organizations": {
+      "resolvedBySpider": true,
+      "minimumCount": 1
+    }
+  }
+}

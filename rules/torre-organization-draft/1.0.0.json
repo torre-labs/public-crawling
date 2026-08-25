@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "source": "Spider TorrePublisherService buildOrganizationPayload",
+  "rules": {
+    "name": {
+      "required": true,
+      "trim": true,
+      "placeholderForbidden": true
+    },
+    "websiteUrl": {
+      "sourceOrder": ["website", "https://<domain>"],
+      "normalizeOrganizationUrl": true
+    },
+    "identifierLink": {
+      "sourceOrder": ["websiteUrl", "linkedin_url", "twitter_url", "facebook_url", "careers_page_url"],
+      "normalizeOrganizationUrl": true
+    },
+    "picture": {
+      "httpOrHttpsOnly": true,
+      "icoForbidden": true
+    },
+    "about": {
+      "source": "description",
+      "trim": true
+    },
+    "size": {
+      "source": "company_size",
+      "integerWhenParseable": true
+    },
+    "flags.serviceType": {
+      "defaultForNewOrganization": "free"
+    }
+  }
+}

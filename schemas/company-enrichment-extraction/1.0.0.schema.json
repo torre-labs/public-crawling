@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/company-enrichment-extraction/1.0.0.schema.json",
+  "title": "Spider Company Enrichment Extraction 1.0.0",
+  "type": "object",
+  "properties": {
+    "name": {"type": ["string", "null"]},
+    "main_website_url": {"type": ["string", "null"]},
+    "linkedin_url": {"type": ["string", "null"]},
+    "twitter_url": {"type": ["string", "null"]},
+    "facebook_url": {"type": ["string", "null"]},
+    "headquarters": {"type": ["string", "null"]},
+    "industry": {"type": ["string", "null"]},
+    "company_size": {"type": ["string", "null"]},
+    "description": {"type": ["string", "null"]},
+    "confidence_scores": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "number", "minimum": 0, "maximum": 1},
+        "main_website_url": {"type": "number", "minimum": 0, "maximum": 1},
+        "linkedin_url": {"type": "number", "minimum": 0, "maximum": 1},
+        "twitter_url": {"type": "number", "minimum": 0, "maximum": 1},
+        "facebook_url": {"type": "number", "minimum": 0, "maximum": 1},
+        "headquarters": {"type": "number", "minimum": 0, "maximum": 1},
+        "industry": {"type": "number", "minimum": 0, "maximum": 1},
+        "company_size": {"type": "number", "minimum": 0, "maximum": 1},
+        "description": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "required": [
+        "name",
+        "main_website_url",
+        "linkedin_url",
+        "twitter_url",
+        "facebook_url",
+        "headquarters",
+        "industry",
+        "company_size",
+        "description"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "name",
+    "main_website_url",
+    "linkedin_url",
+    "twitter_url",
+    "facebook_url",
+    "headquarters",
+    "industry",
+    "company_size",
+    "description",
+    "confidence_scores"
+  ],
+  "additionalProperties": false
+}

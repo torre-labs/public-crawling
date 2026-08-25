@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/personal-crawling-submission/1.0.0.schema.json",
+  "title": "Personal Crawling Submission 1.0.0",
+  "type": "object",
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "submissionId": {"type": "string", "format": "uuid"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "manifestRelease": {"type": "string", "minLength": 1},
+    "artifactVersions": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "jobDocument": {
+      "$ref": "../source-document/1.0.0.schema.json"
+    },
+    "pageClassification": {
+      "$ref": "../page-classification/1.0.0.schema.json"
+    },
+    "companyDocuments": {
+      "type": "array",
+      "items": {"$ref": "../source-document/1.0.0.schema.json"}
+    },
+    "companyEnrichment": {
+      "$ref": "../company-enrichment-draft/1.0.0.schema.json"
+    },
+    "opportunityDraft": {
+      "$ref": "../opportunity-draft/1.0.0.schema.json"
+    },
+    "jobEvidence": {
+      "type": "array",
+      "items": {"$ref": "../field-evidence/1.0.0.schema.json"}
+    }
+  },
+  "required": [
+    "contractVersion",
+    "submissionId",
+    "createdAt",
+    "manifestRelease",
+    "artifactVersions",
+    "jobDocument",
+    "pageClassification",
+    "companyDocuments"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "pageClassification": {
+            "properties": {"pageType": {"const": "specific_job"}},
+            "required": ["pageType"]
+          }
+        }
+      },
+      "then": {
+        "required": ["opportunityDraft", "jobEvidence"]
+      }
+    }
+  ]
+}

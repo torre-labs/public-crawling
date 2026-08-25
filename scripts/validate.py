@@ -18,6 +18,23 @@ def fail(message: str) -> None:
     raise SystemExit(f"Invalid manifest: {message}")
 
 
+def local_references(value: object) -> list[str]:
+    if isinstance(value, dict):
+        references = []
+        for key, child in value.items():
+            if (
+                key == "$ref"
+                and isinstance(child, str)
+                and not child.startswith(("#", "http://", "https://"))
+            ):
+                references.append(child)
+            references.extend(local_references(child))
+        return references
+    if isinstance(value, list):
+        return [reference for child in value for reference in local_references(child)]
+    return []
+
+
 def main() -> None:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("formatVersion") != 1:
@@ -30,6 +47,7 @@ def main() -> None:
         fail("artifacts must be an array")
 
     seen_ids: set[str] = set()
+    seen_paths: set[str] = set()
     for artifact in manifest["artifacts"]:
         if not isinstance(artifact, dict):
             fail("every artifact must be an object")
@@ -54,6 +72,9 @@ def main() -> None:
         artifact_path = ROOT / relative_path
         if not artifact_path.is_file():
             fail(f"missing artifact: {relative_path}")
+        if relative_path in seen_paths:
+            fail(f"duplicate artifact path: {relative_path}")
+        seen_paths.add(relative_path)
 
         expected_hash = artifact.get("sha256")
         if not isinstance(expected_hash, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_hash):
@@ -62,7 +83,23 @@ def main() -> None:
         if actual_hash != expected_hash:
             fail(f"checksum mismatch: {relative_path}")
 
-    print(f"Valid draft manifest with {len(seen_ids)} artifacts")
+        if artifact_path.suffix == ".json":
+            try:
+                parsed = json.loads(artifact_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as error:
+                fail(f"invalid JSON in {relative_path}: {error}")
+            for reference in local_references(parsed):
+                reference_path = (
+                    artifact_path.parent / reference.split("#", 1)[0]
+                ).resolve()
+                try:
+                    reference_path.relative_to(ROOT)
+                except ValueError:
+                    fail(f"reference escapes repository in {relative_path}: {reference}")
+                if not reference_path.is_file():
+                    fail(f"missing reference in {relative_path}: {reference}")
+
+    print(f"Valid {manifest['status']} manifest with {len(seen_ids)} artifacts")
 
 
 if __name__ == "__main__":

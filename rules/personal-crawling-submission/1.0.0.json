@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "rules": {
+    "specificJobRequiresOpportunityDraft": true,
+    "specificJobRequiresJobEvidence": true,
+    "everyEvidenceDocumentHashMustMatchASubmittedDocument": true,
+    "everyEvidenceQuoteMustMatchExactBlockSpan": true,
+    "serverOwnedFields": [
+      "subjectId",
+      "strengthIds",
+      "members",
+      "sharers",
+      "deadline",
+      "canonicalOpportunityId"
+    ],
+    "resolverIssuedFields": [
+      "organizations[].id",
+      "organizations[].code"
+    ],
+    "serverResponsibilities": [
+      "authenticate user",
+      "resolve the canonical company and return its organization fields before submission",
+      "verify every resolver-issued Torre identifier",
+      "validate every submitted artifact version",
+      "deduplicate globally",
+      "publish to Torre"
+    ]
+  }
+}

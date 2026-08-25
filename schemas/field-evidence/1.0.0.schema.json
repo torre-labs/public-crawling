@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/field-evidence/1.0.0.schema.json",
+  "title": "Field Evidence 1.0.0",
+  "type": "object",
+  "properties": {
+    "fieldPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "blockId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": ["fieldPath", "documentHash", "blockId", "quote", "start", "end"],
+  "additionalProperties": false
+}

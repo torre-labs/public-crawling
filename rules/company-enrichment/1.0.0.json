@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "source": "Spider LLMExtractionProvider",
+  "confidenceThreshold": 0.6,
+  "rules": {
+    "everyAcceptedFieldNeedsExactEvidence": true,
+    "domain": {
+      "hostnameOnly": true,
+      "schemeOrPathForbidden": true,
+      "sharedAtsHostForbidden": true
+    },
+    "urls": {
+      "httpsRequired": true,
+      "queryAndFragmentForbidden": true
+    },
+    "linkedin_url": {
+      "companySchoolOrShowcaseOnly": true,
+      "personalProfileForbidden": true
+    },
+    "missingExtractionFields": "null",
+    "missingNormalizedFields": "omit",
+    "normalizedFieldsMustComeFromExtractionOrExactEvidence": true,
+    "organizationDraftMustBeBuiltDeterministicallyFromNormalizedFields": true
+  }
+}

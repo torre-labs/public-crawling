@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/torre-organization-draft/1.0.0.schema.json",
+  "title": "Torre Organization Draft 1.0.0",
+  "type": "object",
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "websiteUrl": {"type": ["string", "null"], "format": "uri"},
+    "identifierLink": {"type": ["string", "null"], "format": "uri"},
+    "picture": {"type": ["string", "null"], "format": "uri"},
+    "about": {"type": ["string", "null"]},
+    "size": {
+      "anyOf": [
+        {"type": "integer", "minimum": 1},
+        {"type": "string", "minLength": 1},
+        {"type": "null"}
+      ]
+    },
+    "socialNetworks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "address": {"type": "string", "format": "uri"}
+        },
+        "required": ["name", "address"],
+        "additionalProperties": false
+      }
+    },
+    "flags": {
+      "type": ["object", "null"],
+      "properties": {
+        "serviceType": {"type": "string", "minLength": 1},
+        "onBoarded": {"type": "boolean"},
+        "remote": {"type": "boolean"},
+        "locationBased": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": ["name"],
+  "additionalProperties": false
+}

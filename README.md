@@ -26,7 +26,9 @@ production records must never be committed.
 5. Run the files through the code already installed with the app.
 
 Repository files are data and instructions. The app must not download and
-execute arbitrary programs from this repository.
+execute arbitrary programs from this repository. For every new processing
+run, it reads the active manifest and verifies the downloaded checksums. If it
+cannot confirm the active manifest, it does not start new processing.
 
 ## Repository structure
 
@@ -35,15 +37,52 @@ execute arbitrary programs from this repository.
 - `rules/`: deterministic rules read by the installed app.
 - `prompts/`: instructions for local models.
 - `tests/`: anonymous public contract examples.
+- `spider/contract-map.json`: relationship between public files and Spider.
+- `docs/spider-contract-inventory.md`: covered and server-owned contracts.
 - `scripts/validate.py`: repository consistency check.
 - `.github/workflows/validate.yml`: runs the check on every change.
 
-The first draft covers one small flow: classify a source document and verify
-that every important claim points to an exact source block. It does not yet
-define job payload assembly, company enrichment, or publication.
+This draft covers source cleaning, page classification, job-draft assembly,
+company extraction and normalization, the Torre organization draft, exact
+field evidence, and the submission sent to Spider. Spider still authenticates
+the user, verifies Torre IDs, deduplicates through Discovery, validates the
+result, and publishes it.
+
+The local app does not invent company IDs. It first asks Spider to resolve the
+canonical company. Spider returns the organization fields that the app places
+in the job draft. Spider verifies those fields again when it receives the
+completed submission.
+
+The exact current coverage and remaining work are listed in
+[`docs/spider-contract-inventory.md`](docs/spider-contract-inventory.md).
+
+## Keeping Spider and this repository aligned
+
+From a checkout of this repository, compare it with Spider:
+
+```bash
+python3 scripts/check_spider_alignment.py --spider-repo /path/to/spider-v2
+```
+
+The checker compares model instructions exactly. It also checks the important
+Spider type and normalization markers used by the public schemas and rules.
+If a marker changes, the public contract must be reviewed and versioned.
+
+The current files were bootstrapped from Spider. After the public repository is
+officially created, portable contract changes begin here. Copy reviewed exact
+artifacts into Spider with:
+
+```bash
+python3 scripts/sync_to_spider.py --spider-repo /path/to/spider-v2
+```
+
+`sync_from_spider.py` remains only as a bootstrap and migration helper. Neither
+synchronization command rewrites schemas or rules automatically. Those files
+express decisions and require a human review and a new version.
 
 ## Changes
 
 Every processing artifact must have its own version and checksum in the
 manifest. A release remains `draft` until its rules, examples, and expected
-results have been reviewed together.
+results have been reviewed together. A Spider change that affects a public
+contract must update both repositories in the same coordinated release.

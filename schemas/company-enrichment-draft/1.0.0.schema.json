@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/company-enrichment-draft/1.0.0.schema.json",
+  "title": "Company Enrichment Draft 1.0.0",
+  "type": "object",
+  "properties": {
+    "extraction": {
+      "$ref": "../company-enrichment-extraction/1.0.0.schema.json"
+    },
+    "normalizedFields": {
+      "$ref": "../company-enrichment-fields/1.0.0.schema.json"
+    },
+    "organizationDraft": {
+      "$ref": "../torre-organization-draft/1.0.0.schema.json"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "../field-evidence/1.0.0.schema.json"
+      }
+    }
+  },
+  "required": ["extraction", "normalizedFields", "organizationDraft", "evidence"],
+  "additionalProperties": false
+}
