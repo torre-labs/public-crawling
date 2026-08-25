@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/page-classification/1.0.0.schema.json",
+  "title": "Page Classification 1.0.0",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "pageType": {
+      "enum": [
+        "specific_job",
+        "talent_pool",
+        "job_listing",
+        "application_form",
+        "empty_or_blocked",
+        "unknown"
+      ]
+    },
+    "roleTitle": {
+      "type": ["string", "null"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "enum": [
+              "pageType",
+              "roleTitle",
+              "responsibilities",
+              "requirements",
+              "scope"
+            ]
+          },
+          "blockId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": ["field", "blockId", "quote", "start", "end"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion", "pageType", "roleTitle", "evidence"],
+  "additionalProperties": false
+}

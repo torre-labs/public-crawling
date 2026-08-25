@@ -32,12 +32,15 @@ execute arbitrary programs from this repository.
 
 - `manifest.json`: published release and artifact list.
 - `schemas/`: JSON schemas.
+- `rules/`: deterministic rules read by the installed app.
+- `prompts/`: instructions for local models.
+- `tests/`: anonymous public contract examples.
 - `scripts/validate.py`: repository consistency check.
 - `.github/workflows/validate.yml`: runs the check on every change.
 
-Rule, prompt, skill, and test directories will be added with their first
-reviewed artifact. This keeps the initial repository free of placeholder
-contracts that could be mistaken for real behavior.
+The first draft covers one small flow: classify a source document and verify
+that every important claim points to an exact source block. It does not yet
+define job payload assembly, company enrichment, or publication.
 
 ## Changes
 

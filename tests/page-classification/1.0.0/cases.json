@@ -1,0 +1,199 @@
+[
+  {
+    "id": "specific-job-valid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/backend-engineer",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Senior Backend Engineer\nBuild and maintain Python APIs.\nFive years of backend experience required.",
+      "contentHash": "7cca02b424705328fb4f7bcbbbd90b3e416aa5129832dd333257cc0097466bbb",
+      "blocks": [
+        {"id": "heading-1", "kind": "heading", "text": "Senior Backend Engineer"},
+        {"id": "section-1", "kind": "section", "text": "Build and maintain Python APIs."},
+        {"id": "section-2", "kind": "section", "text": "Five years of backend experience required."}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Senior Backend Engineer",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "heading-1", "quote": "Senior Backend Engineer", "start": 0, "end": 23},
+        {"field": "responsibilities", "blockId": "section-1", "quote": "Build and maintain Python APIs.", "start": 0, "end": 31}
+      ]
+    },
+    "expectedErrors": []
+  },
+  {
+    "id": "talent-pool-valid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/talent-community",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Join our talent community\nShare your profile and we will contact you when a matching role opens.",
+      "contentHash": "e0e1c4e2339d287cbe08b9a05bbf2fdccb32dda2c2c1884e9f3442e41a72932c",
+      "blocks": [
+        {"id": "heading-1", "kind": "heading", "text": "Join our talent community"},
+        {"id": "paragraph-1", "kind": "paragraph", "text": "Share your profile and we will contact you when a matching role opens."}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "talent_pool",
+      "roleTitle": null,
+      "evidence": [
+        {"field": "pageType", "blockId": "heading-1", "quote": "Join our talent community", "start": 0, "end": 25}
+      ]
+    },
+    "expectedErrors": []
+  },
+  {
+    "id": "invented-title-invalid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/privacy",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Personal Data Protection Office\nBuild internal reporting tools.",
+      "contentHash": "37a94c00edf730426baf23a90dcb57f3655abaee7e3cc3e77a15ab5cb3749b5f",
+      "blocks": [
+        {"id": "legal-1", "kind": "paragraph", "text": "Personal Data Protection Office"},
+        {"id": "section-1", "kind": "section", "text": "Build internal reporting tools."}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Controller",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "legal-1", "quote": "Personal Data Protection Office", "start": 0, "end": 31},
+        {"field": "scope", "blockId": "section-1", "quote": "Build internal reporting tools.", "start": 0, "end": 31}
+      ]
+    },
+    "expectedErrors": ["specific_job.role_title_not_in_evidence"]
+  },
+  {
+    "id": "footer-title-invalid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/footer-title",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Design reliable services.\nSoftware Engineer",
+      "contentHash": "4a2e99e562d0f89ceebb6e5ec4f03ccd71feb9321222f0a1f4807249216f9031",
+      "blocks": [
+        {"id": "section-1", "kind": "section", "text": "Design reliable services."},
+        {"id": "footer-1", "kind": "footer", "text": "Software Engineer"}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Software Engineer",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "footer-1", "quote": "Software Engineer", "start": 0, "end": 17},
+        {"field": "scope", "blockId": "section-1", "quote": "Design reliable services.", "start": 0, "end": 25}
+      ]
+    },
+    "expectedErrors": ["evidence.forbidden_block_kind"]
+  },
+  {
+    "id": "missing-role-content-invalid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/product-designer-form",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Product Designer\nUpload your resume",
+      "contentHash": "811faebf548e8d1cb83949278bc56ce642a92b29d81bf5ae947e122a4e3b2af5",
+      "blocks": [
+        {"id": "heading-1", "kind": "heading", "text": "Product Designer"},
+        {"id": "form-1", "kind": "form", "text": "Upload your resume"}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Product Designer",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "heading-1", "quote": "Product Designer", "start": 0, "end": 16}
+      ]
+    },
+    "expectedErrors": ["specific_job.missing_role_content"]
+  },
+  {
+    "id": "empty-ats-valid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/loading",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Search for Jobs\nLoading\nSign In",
+      "contentHash": "622b5965ef19f30b04642cdbb5ffd22beebbeec3380a4188ef88bd10185e35f6",
+      "blocks": [
+        {"id": "navigation-1", "kind": "navigation", "text": "Search for Jobs"},
+        {"id": "paragraph-1", "kind": "paragraph", "text": "Loading"},
+        {"id": "form-1", "kind": "form", "text": "Sign In"}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "empty_or_blocked",
+      "roleTitle": null,
+      "evidence": [
+        {"field": "pageType", "blockId": "paragraph-1", "quote": "Loading", "start": 0, "end": 7}
+      ]
+    },
+    "expectedErrors": []
+  },
+  {
+    "id": "job-listing-valid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://jobs.example.invalid/open-roles",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "Open roles\nEngineer\nDesigner\nAccount Executive",
+      "contentHash": "ad93c1a1c7534395a5afffd578fcd9c4e96edd67af68bf8266d52609cc395822",
+      "blocks": [
+        {"id": "heading-1", "kind": "heading", "text": "Open roles"},
+        {"id": "list-1", "kind": "list", "text": "Engineer\nDesigner\nAccount Executive"}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "job_listing",
+      "roleTitle": null,
+      "evidence": [
+        {"field": "pageType", "blockId": "list-1", "quote": "Engineer\nDesigner\nAccount Executive", "start": 0, "end": 35}
+      ]
+    },
+    "expectedErrors": []
+  },
+  {
+    "id": "social-job-valid",
+    "document": {
+      "schemaVersion": "1.0.0",
+      "sourceUrl": "https://social.example.invalid/post/123",
+      "capturedAt": "2026-08-25T12:00:00Z",
+      "rawText": "We are hiring a Data Engineer. Build pipelines with Python and Airflow. Remote in Colombia.",
+      "contentHash": "ae283138c0f8f6467374ec4b0563b620af1b24163db659727b46d5861975b708",
+      "blocks": [
+        {"id": "post-1", "kind": "paragraph", "text": "We are hiring a Data Engineer. Build pipelines with Python and Airflow. Remote in Colombia."}
+      ],
+      "structuredData": []
+    },
+    "classification": {
+      "schemaVersion": "1.0.0",
+      "pageType": "specific_job",
+      "roleTitle": "Data Engineer",
+      "evidence": [
+        {"field": "roleTitle", "blockId": "post-1", "quote": "Data Engineer", "start": 16, "end": 29},
+        {"field": "scope", "blockId": "post-1", "quote": "Build pipelines with Python and Airflow.", "start": 31, "end": 71}
+      ]
+    },
+    "expectedErrors": []
+  }
+]

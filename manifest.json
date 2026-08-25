@@ -1,7 +1,43 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.1.0-draft.1",
+  "release": "0.1.0-draft.2",
   "status": "draft",
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "source-document",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/source-document/1.0.0.schema.json",
+      "sha256": "fd6d3bde3cf7bfb5a1ace63e9f949e895aca56766dfa2b0daeeb0d0d36644730"
+    },
+    {
+      "id": "page-classification",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/page-classification/1.0.0.schema.json",
+      "sha256": "d99b36cf09dea4b7a0592e2d7159516ecc6fb1fe3ba059317ad8d759d6f55a3c"
+    },
+    {
+      "id": "page-classification-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/page-classification/1.0.0.json",
+      "sha256": "43b162d4e3baf47c93480c68dfc6174585f7e7db04cce8ab438937af599f3404"
+    },
+    {
+      "id": "page-classification-prompt",
+      "type": "prompt",
+      "version": "1.0.0",
+      "path": "prompts/page-classification/1.0.0.md",
+      "sha256": "f53d26ae15b9f1d41e65de4441a5e0875b7e8ed0a8de90e9223dd3bcb650eacd"
+    },
+    {
+      "id": "page-classification-tests",
+      "type": "test",
+      "version": "1.0.0",
+      "path": "tests/page-classification/1.0.0/cases.json",
+      "sha256": "bb7e9ca6bb82c9629209a0eed82a06e6d4f578a906239487ba64be98bfbeb3f6"
+    }
+  ]
 }

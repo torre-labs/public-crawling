@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "pageTypes": [
+    "specific_job",
+    "talent_pool",
+    "job_listing",
+    "application_form",
+    "empty_or_blocked",
+    "unknown"
+  ],
+  "evidenceFields": [
+    "pageType",
+    "roleTitle",
+    "responsibilities",
+    "requirements",
+    "scope"
+  ],
+  "evidence": {
+    "maximumQuoteCharacters": 160,
+    "exactBlockSpanRequired": true,
+    "forbiddenBlockKinds": {
+      "roleTitle": ["navigation", "footer", "form"],
+      "responsibilities": ["navigation", "footer", "form"],
+      "requirements": ["navigation", "footer", "form"],
+      "scope": ["navigation", "footer", "form"]
+    }
+  },
+  "specificJob": {
+    "roleTitleRequired": true,
+    "roleTitleMustAppearInEvidence": true,
+    "requiredEvidenceFields": ["roleTitle"],
+    "oneOfEvidenceFields": ["responsibilities", "requirements", "scope"]
+  },
+  "otherPageTypes": {
+    "roleTitleMustBeNull": true
+  }
+}
