@@ -48,6 +48,11 @@ field evidence, and the submission sent to Spider. Spider still authenticates
 the user, verifies Torre IDs, deduplicates through Discovery, validates the
 result, and publishes it.
 
+Before asking the local model, the app applies a small deterministic page
+check. It safely identifies clear talent pools, empty career-site shells, and
+short application-only pages. Other pages continue to model classification;
+the deterministic check does not try to recognize every possible page.
+
 The local app does not invent company IDs. It first asks Spider to resolve the
 canonical company. Spider returns the organization fields that the app places
 in the job draft. Spider verifies those fields again when it receives the

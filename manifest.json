@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.2.0-draft.1",
+  "release": "0.2.0-draft.2",
   "status": "draft",
   "artifacts": [
     {
@@ -35,9 +35,9 @@
     {
       "id": "page-classification-rules",
       "type": "rule",
-      "version": "1.0.0",
-      "path": "rules/page-classification/1.0.0.json",
-      "sha256": "43b162d4e3baf47c93480c68dfc6174585f7e7db04cce8ab438937af599f3404"
+      "version": "1.1.0",
+      "path": "rules/page-classification/1.1.0.json",
+      "sha256": "05a117a0f4ab477a2bc80a1957fe5817c5a034f7d75da85fef4107ccabfab3db"
     },
     {
       "id": "page-classification-prompt",
@@ -52,6 +52,13 @@
       "version": "1.0.0",
       "path": "tests/page-classification/1.0.0/cases.json",
       "sha256": "bb7e9ca6bb82c9629209a0eed82a06e6d4f578a906239487ba64be98bfbeb3f6"
+    },
+    {
+      "id": "page-preclassification-tests",
+      "type": "test",
+      "version": "1.1.0",
+      "path": "tests/page-preclassification/1.1.0/cases.json",
+      "sha256": "39b8fab97b3e9ff8b00de6487d0b600d2bf1ac59a5c75b4cee23dce2272af118"
     },
     {
       "id": "opportunity-draft",

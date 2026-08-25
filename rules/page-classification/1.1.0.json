@@ -1,0 +1,80 @@
+{
+  "version": "1.1.0",
+  "pageTypes": [
+    "specific_job",
+    "talent_pool",
+    "job_listing",
+    "application_form",
+    "empty_or_blocked",
+    "unknown"
+  ],
+  "evidenceFields": [
+    "pageType",
+    "roleTitle",
+    "responsibilities",
+    "requirements",
+    "scope"
+  ],
+  "evidence": {
+    "maximumQuoteCharacters": 160,
+    "exactBlockSpanRequired": true,
+    "forbiddenBlockKinds": {
+      "roleTitle": ["navigation", "footer", "form"],
+      "responsibilities": ["navigation", "footer", "form"],
+      "requirements": ["navigation", "footer", "form"],
+      "scope": ["navigation", "footer", "form"]
+    }
+  },
+  "specificJob": {
+    "roleTitleRequired": true,
+    "roleTitleMustAppearInEvidence": true,
+    "requiredEvidenceFields": ["roleTitle"],
+    "oneOfEvidenceFields": ["responsibilities", "requirements", "scope"]
+  },
+  "otherPageTypes": {
+    "roleTitleMustBeNull": true
+  },
+  "deterministicPreclassification": {
+    "talentPool": {
+      "markers": [
+        "spontaneous application",
+        "general application",
+        "talent community",
+        "talent pool",
+        "drop your cv",
+        "future opportunities",
+        "bolsa de talento",
+        "candidatura espontánea",
+        "vacantes futuras"
+      ],
+      "markerMustStartBeforeCharacter": 500
+    },
+    "applicationForm": {
+      "maximumWords": 20,
+      "requiredMarkers": ["application", "apply"]
+    },
+    "emptyOrBlocked": {
+      "minimumShellMarkerMatches": 2,
+      "shellMarkers": [
+        "search for jobs",
+        "loading",
+        "cookie preferences",
+        "privacy statement",
+        "cookie policy"
+      ],
+      "roleContentMarkers": [
+        "about the role",
+        "job description",
+        "responsibilities",
+        "requirements",
+        "qualifications",
+        "what you will do",
+        "what you'll do",
+        "what you’ll do",
+        "responsabilidades",
+        "requisitos",
+        "sobre el rol"
+      ]
+    }
+  }
+}

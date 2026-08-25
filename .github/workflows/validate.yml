@@ -18,4 +18,5 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/validate.py
       - run: python3 scripts/test_page_classification.py
+      - run: python3 scripts/test_page_preclassification.py
       - run: python3 scripts/test_processing_contracts.py

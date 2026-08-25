@@ -1,0 +1,32 @@
+[
+  {
+    "id": "talent-pool",
+    "text": "Drop your CV for future opportunities.",
+    "expectedPageType": "talent_pool"
+  },
+  {
+    "id": "spanish-talent-pool",
+    "text": "Únete a nuestra bolsa de talento para vacantes futuras.",
+    "expectedPageType": "talent_pool"
+  },
+  {
+    "id": "empty-shell",
+    "text": "Search for Jobs Loading Cookie Preferences",
+    "expectedPageType": "empty_or_blocked"
+  },
+  {
+    "id": "short-application-form",
+    "text": "Overview Application Share this job Apply for this job",
+    "expectedPageType": "application_form"
+  },
+  {
+    "id": "real-job-with-loading-header",
+    "text": "Search for Jobs Loading. About the role: build Python APIs.",
+    "expectedPageType": null
+  },
+  {
+    "id": "real-job-with-late-talent-footer",
+    "text": "Backend Engineer. Responsibilities: build APIs. This role description contains enough useful job content before a very long footer. ............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ Join our talent community.",
+    "expectedPageType": null
+  }
+]
