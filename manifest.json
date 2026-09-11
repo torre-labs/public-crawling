@@ -72,7 +72,7 @@
       "type": "test",
       "version": "1.0.0",
       "path": "tests/job-location/1.0.0/cases.json",
-      "sha256": "e7429c7b84a253399af187b2c17f5f351332296043e7924f2826b2a214f6c93f"
+      "sha256": "29e6a1ef846d8c43bf9caf6f103430a9f615055e723b28e431e3f2c0b25f55cc"
     },
     {
       "id": "page-classification",

@@ -41,6 +41,28 @@
       }
     },
     {
+      "id": "remote-city-resolves-to-country",
+      "sourceText": "Remote role open to applicants based in New York.\nThe company also has an office in Toronto.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_countries",
+        "scopeValues": ["New York"]
+      },
+      "expectedEvidence": ["Remote role open to applicants based in New York."],
+      "resolverOutput": {
+        "locations": [
+          {"id": "United States", "countryCode": "US", "countryName": "United States", "timezone": -5}
+        ],
+        "timezones": []
+      },
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": false, "locationType": "remote_countries", "location": [
+          {"id": "United States", "countryCode": "US", "countryName": "United States", "timezone": -5}
+        ]},
+        "timezones": []
+      }
+    },
+    {
       "id": "onsite-location-beats-office-list",
       "sourceText": "Location: Pune, India\nThis position is fully on-site.\nWe also have offices in London and Boston.",
       "expectedExtraction": {
