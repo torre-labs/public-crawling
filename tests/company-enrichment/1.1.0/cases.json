@@ -1,0 +1,21 @@
+{
+  "explicitOptionalFields": {
+    "source": "Acme is a software company. Industry: Software Development. We are a team of 45 employees. Our headquarters is in Bogotá, Colombia. Website: https://acme.example. LinkedIn: https://www.linkedin.com/company/acme.",
+    "expected": {
+      "name": "Acme",
+      "main_website_url": "https://acme.example",
+      "linkedin_url": "https://www.linkedin.com/company/acme",
+      "headquarters": "Bogotá, Colombia",
+      "industry": "Software Development",
+      "company_size": "45"
+    }
+  },
+  "misleadingJobFields": {
+    "source": "The role is open in Bogotá and requires 4 years of software development experience.",
+    "expectedNull": [
+      "headquarters",
+      "industry",
+      "company_size"
+    ]
+  }
+}
