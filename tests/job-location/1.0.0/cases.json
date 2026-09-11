@@ -1,0 +1,188 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "remote-anywhere-ignores-headquarters",
+      "sourceText": "Backend Engineer\nWork from anywhere in the world.\nAcme is headquartered in Bogotá, Colombia.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_anywhere",
+        "scopeValues": []
+      },
+      "expectedEvidence": ["Work from anywhere in the world."],
+      "resolverOutput": {"locations": [], "timezones": []},
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": true, "timezone": false, "locationType": "remote_anywhere", "location": []},
+        "timezones": []
+      }
+    },
+    {
+      "id": "remote-countries-ignore-company-office",
+      "sourceText": "This is a remote role open to people working from Colombia or Mexico.\nOur main office is in New York.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_countries",
+        "scopeValues": ["Colombia", "Mexico"]
+      },
+      "expectedEvidence": ["This is a remote role open to people working from Colombia or Mexico."],
+      "resolverOutput": {
+        "locations": [
+          {"id": "Colombia", "countryCode": "CO", "countryName": "Colombia", "timezone": -5},
+          {"id": "Mexico", "countryCode": "MX", "countryName": "Mexico", "timezone": -6}
+        ],
+        "timezones": []
+      },
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": false, "locationType": "remote_countries", "location": [
+          {"id": "Colombia", "countryCode": "CO", "countryName": "Colombia", "timezone": -5},
+          {"id": "Mexico", "countryCode": "MX", "countryName": "Mexico", "timezone": -6}
+        ]},
+        "timezones": []
+      }
+    },
+    {
+      "id": "onsite-location-beats-office-list",
+      "sourceText": "Location: Pune, India\nThis position is fully on-site.\nWe also have offices in London and Boston.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "physical_location",
+        "scopeValues": ["Pune, India"]
+      },
+      "expectedEvidence": ["Location: Pune, India", "This position is fully on-site."],
+      "resolverOutput": {
+        "locations": [{"id": "Pune, Maharashtra, India", "countryCode": "IN", "countryName": "India", "timezone": 5.5}],
+        "timezones": []
+      },
+      "expectedPlace": {
+        "place": {"remote": false, "anywhere": false, "timezone": false, "locationType": "physical_location", "location": [
+          {"id": "Pune, Maharashtra, India", "countryCode": "IN", "countryName": "India", "timezone": 5.5}
+        ]},
+        "timezones": []
+      }
+    },
+    {
+      "id": "hybrid-role-location-beats-founding-city",
+      "sourceText": "Hybrid role based in Athens, Greece, with two office days each week.\nThe company was founded in Berlin.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "hybrid",
+        "scopeValues": ["Athens, Greece"]
+      },
+      "expectedEvidence": ["Hybrid role based in Athens, Greece, with two office days each week."],
+      "resolverOutput": {
+        "locations": [{"id": "Athens, Greece", "countryCode": "GR", "countryName": "Greece", "timezone": 2}],
+        "timezones": []
+      },
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": false, "locationType": "hybrid", "location": [
+          {"id": "Athens, Greece", "countryCode": "GR", "countryName": "Greece", "timezone": 2}
+        ]},
+        "timezones": []
+      }
+    },
+    {
+      "id": "remote-timezone",
+      "sourceText": "Fully remote. You must work during Pacific Time hours.\nOur headquarters are in Chicago.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_timezones",
+        "scopeValues": ["Pacific Time"]
+      },
+      "modelExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_anywhere",
+        "scopeValues": ["Pacific Time"]
+      },
+      "expectedEvidence": ["Fully remote.", "You must work during Pacific Time hours."],
+      "resolverOutput": {"locations": [], "timezones": ["-08:00", "-07:00"]},
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": true, "locationType": "remote_timezones", "location": []},
+        "timezones": ["-08:00", "-07:00"]
+      }
+    },
+    {
+      "id": "remote-region",
+      "sourceText": "Remote within Latin America.\nThe sales team visits customers in Spain and the United States.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_timezones",
+        "scopeValues": ["Latin America"]
+      },
+      "modelExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_countries",
+        "scopeValues": ["Latin America"]
+      },
+      "expectedEvidence": ["Remote within Latin America."],
+      "resolverOutput": {"locations": [], "timezones": ["-08:00", "-03:00"]},
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": true, "locationType": "remote_timezones", "location": []},
+        "timezones": ["-08:00", "-03:00"]
+      }
+    },
+    {
+      "id": "remote-without-restriction-is-anywhere",
+      "sourceText": "Product Designer\nRemote role\nBuild products with our design team.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_anywhere",
+        "scopeValues": []
+      },
+      "modelExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_anywhere",
+        "scopeValues": ["remote_countries", "remote_timezones", "physical_location"]
+      },
+      "expectedEvidence": ["Remote role"],
+      "resolverOutput": {"locations": [], "timezones": []},
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": true, "timezone": false, "locationType": "remote_anywhere", "location": []},
+        "timezones": []
+      }
+    },
+    {
+      "id": "headquarters-alone-cannot-fill-location",
+      "sourceText": "Data Analyst\nRemote role\nThe company headquarters are in Toronto, Canada.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_anywhere",
+        "scopeValues": []
+      },
+      "modelExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "remote_timezones",
+        "scopeValues": ["remote_countries", "remote_anywhere"]
+      },
+      "expectedEvidence": ["Remote role"],
+      "resolverOutput": {"locations": [], "timezones": []},
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": true, "timezone": false, "locationType": "remote_anywhere", "location": []},
+        "timezones": []
+      }
+    },
+    {
+      "id": "named-offices-are-valid-when-tied-to-role",
+      "sourceText": "This hybrid role may be based in our Madrid or Barcelona office.\nOur headquarters are in Paris.",
+      "expectedExtraction": {
+        "schemaVersion": "1.0.0",
+        "locationType": "hybrid",
+        "scopeValues": ["Madrid", "Barcelona"]
+      },
+      "expectedEvidence": ["This hybrid role may be based in our Madrid or Barcelona office."],
+      "resolverOutput": {
+        "locations": [
+          {"id": "Madrid, Spain", "countryCode": "ES", "countryName": "Spain", "timezone": 1},
+          {"id": "Barcelona, Spain", "countryCode": "ES", "countryName": "Spain", "timezone": 1}
+        ],
+        "timezones": []
+      },
+      "expectedPlace": {
+        "place": {"remote": true, "anywhere": false, "timezone": false, "locationType": "hybrid", "location": [
+          {"id": "Madrid, Spain", "countryCode": "ES", "countryName": "Spain", "timezone": 1},
+          {"id": "Barcelona, Spain", "countryCode": "ES", "countryName": "Spain", "timezone": 1}
+        ]},
+        "timezones": []
+      }
+    }
+  ]
+}

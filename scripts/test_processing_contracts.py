@@ -25,12 +25,12 @@ def locate(value: Any, path: str) -> tuple[Any, str]:
 
 
 def apply_mutation(submission: dict[str, Any], case: dict[str, Any]) -> None:
-    if "set" in case:
-        parent, key = locate(submission, case["set"]["path"])
+    for mutation in [case["set"]] if "set" in case else case.get("sets", []):
+        parent, key = locate(submission, mutation["path"])
         if isinstance(parent, list):
-            parent[int(key)] = case["set"]["value"]
+            parent[int(key)] = mutation["value"]
         else:
-            parent[key] = case["set"]["value"]
+            parent[key] = mutation["value"]
     if "remove" in case:
         parent, key = locate(submission, case["remove"]["path"])
         if isinstance(parent, list):
@@ -122,6 +122,14 @@ def validate(submission: dict[str, Any]) -> list[str]:
         *submission.get("companyEnrichment", {}).get("evidence", []),
     ]
     errors.update(validate_evidence(all_evidence, documents))
+
+    job_document_hash = submission["jobDocument"]["contentHash"]
+    for evidence in submission["jobEvidence"]:
+        if (
+            evidence["fieldPath"] == "place"
+            and evidence["documentHash"] != job_document_hash
+        ):
+            errors.add("opportunity.place_evidence_not_job_source")
 
     enrichment = submission.get("companyEnrichment")
     if enrichment:

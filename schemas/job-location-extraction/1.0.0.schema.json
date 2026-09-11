@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/torre-labs/public-crawling/main/schemas/job-location-extraction/1.0.0.schema.json",
+  "title": "Job Location Extraction 1.0.0",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "locationType": {
+      "enum": [
+        "remote_anywhere",
+        "remote_countries",
+        "remote_timezones",
+        "hybrid",
+        "physical_location",
+        "unresolved"
+      ]
+    },
+    "scopeValues": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "required": ["schemaVersion", "locationType", "scopeValues"],
+  "additionalProperties": false
+}
