@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "plain-title",
+      "headerText": "Senior Backend Engineer",
+      "trustedTitle": null,
+      "knownMetadata": [],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Senior Backend Engineer"},
+      "expectedTitle": "Senior Backend Engineer",
+      "expectedSource": "model"
+    },
+    {
+      "id": "structured-title-wins",
+      "headerText": "Senior Customer Success Manager (German Speaking)ManchesterSuccess – Customer Success /Full-time Permanent /Hybrid",
+      "trustedTitle": "Senior Customer Success Manager (German Speaking)",
+      "knownMetadata": ["Manchester", "Success – Customer Success", "Full-time Permanent", "Hybrid"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Senior Customer Success Manager"},
+      "expectedTitle": "Senior Customer Success Manager (German Speaking)",
+      "expectedSource": "structured"
+    },
+    {
+      "id": "concatenated-real-header",
+      "headerText": "Senior Customer Success Manager (German Speaking)ManchesterSuccess – Customer Success /Full-time Permanent /Hybrid",
+      "trustedTitle": null,
+      "knownMetadata": ["Manchester", "Success – Customer Success", "Full-time Permanent", "Hybrid"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Senior Customer Success Manager (German Speaking)ManchesterSuccess – Customer Success /Full-time Permanent /Hybrid"},
+      "expectedTitle": "Senior Customer Success Manager (German Speaking)",
+      "expectedSource": "metadata_suffix"
+    },
+    {
+      "id": "product-title-before-location-and-department",
+      "headerText": "Product Director - Payment & BankingSingaporeProduct Management /Full-time /Hybrid",
+      "trustedTitle": null,
+      "knownMetadata": ["Singapore", "Product Management", "Full-time", "Hybrid"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Product Director - Payment & BankingSingapore"},
+      "expectedTitle": "Product Director - Payment & Banking",
+      "expectedSource": "metadata_suffix"
+    },
+    {
+      "id": "spanish-concatenated-header",
+      "headerText": "Desarrollador Backend SeniorBogotáIngeniería/Tiempo completo/Remoto",
+      "trustedTitle": null,
+      "knownMetadata": ["Bogotá", "Ingeniería", "Tiempo completo", "Remoto"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Desarrollador Backend SeniorBogotá"},
+      "expectedTitle": "Desarrollador Backend Senior",
+      "expectedSource": "metadata_suffix"
+    },
+    {
+      "id": "leading-remote-is-part-of-title",
+      "headerText": "Remote Travel Experience DesignerMiamiFull-time",
+      "trustedTitle": null,
+      "knownMetadata": ["Remote", "Miami", "Full-time"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Remote Travel Experience Designer"},
+      "expectedTitle": "Remote Travel Experience Designer",
+      "expectedSource": "metadata_suffix"
+    },
+    {
+      "id": "title-word-overlaps-department",
+      "headerText": "Customer Success ManagerLondonCustomer Success/Full-time",
+      "trustedTitle": null,
+      "knownMetadata": ["London", "Customer Success", "Full-time"],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Customer Success Manager"},
+      "expectedTitle": "Customer Success Manager",
+      "expectedSource": "metadata_suffix"
+    },
+    {
+      "id": "model-fallback-without-known-metadata",
+      "headerText": "Senior Counsel — Energy Markets",
+      "trustedTitle": null,
+      "knownMetadata": [],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Senior Counsel — Energy Markets"},
+      "expectedTitle": "Senior Counsel — Energy Markets",
+      "expectedSource": "model"
+    },
+    {
+      "id": "unsafe-model-result-is-rejected",
+      "headerText": "Software EngineerBerlinEngineeringFull-timeHybrid",
+      "trustedTitle": null,
+      "knownMetadata": [],
+      "modelOutput": {"schemaVersion": "1.0.0", "title": "Software EngineerBerlinEngineeringFull-timeHybrid"},
+      "expectedModelTitle": "Software Engineer",
+      "expectedTitle": null,
+      "expectedSource": null
+    }
+  ]
+}

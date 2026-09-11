@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "inputSchema": "source-document/1.0.0",
+  "outputSchema": "job-title-extraction/1.0.0",
+  "purpose": "Keep only the job title when browser text joins the title with location, department, contract, or workplace metadata.",
+  "sourcePriority": [
+    "the title of the selected JobPosting structured record",
+    "a title returned by the job site's API or ATS record",
+    "the main job heading preserved by the browser",
+    "a model extraction from the selected header text"
+  ],
+  "browserCapture": {
+    "preserveSeparately": [
+      "JobPosting structured data",
+      "the main heading",
+      "location",
+      "department or team",
+      "employment type",
+      "workplace mode"
+    ],
+    "doNotFlattenBeforeCapture": true
+  },
+  "deterministicProcessing": {
+    "lockedStructuredTitleCannotBeChangedByModel": true,
+    "removeKnownMetadataOnlyFromTitleSuffix": true,
+    "metadataMustComeFromSeparatelyCapturedPageFields": true,
+    "keepQualifiersInsideTitle": "Keep title qualifiers such as German Speaking, LATAM, Remote, Senior, or contract type when they are part of the trusted title itself.",
+    "unsafeResult": null
+  },
+  "modelFallback": {
+    "input": "Only the selected job header and separately captured metadata values.",
+    "output": "One exact source substring containing only the role title.",
+    "fullJobDescriptionIsNotNeeded": true
+  },
+  "validation": {
+    "titleMustAppearInHeader": true,
+    "maximumCharacters": 120,
+    "knownMetadataSuffixIsForbidden": true,
+    "fullConcatenatedHeaderIsForbidden": "Reject a model result that repeats the full header when it still contains both employment and workplace metadata.",
+    "emptyOrUnsafeTitleStopsProcessing": true
+  }
+}

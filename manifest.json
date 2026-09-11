@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.3.0-draft.1",
+  "release": "0.5.0-draft.1",
   "status": "draft",
   "artifacts": [
     {
@@ -45,6 +45,34 @@
       "version": "1.0.0",
       "path": "schemas/field-evidence/1.0.0.schema.json",
       "sha256": "36ab0c207ac0c8642c3e8950b8198ae5a5dd9a524c1383cac2e5d66448e914ef"
+    },
+    {
+      "id": "job-title-extraction",
+      "type": "schema",
+      "version": "1.0.0",
+      "path": "schemas/job-title-extraction/1.0.0.schema.json",
+      "sha256": "b1e01d560b226fcfacc19f5cd95559e31b39c08beeaa0c707a5df94f2b391cb3"
+    },
+    {
+      "id": "job-title-rules",
+      "type": "rule",
+      "version": "1.0.0",
+      "path": "rules/job-title/1.0.0.json",
+      "sha256": "424575e6956217147f084cdf3591939fe8376b978c53b90ef1447a689097ab22"
+    },
+    {
+      "id": "job-title-prompt",
+      "type": "prompt",
+      "version": "1.0.0",
+      "path": "prompts/job-title/1.0.0.md",
+      "sha256": "df3740ac37dd99b953894e1a07f8bf0c6b418630580260655b10ad68731cf8d4"
+    },
+    {
+      "id": "job-title-tests",
+      "type": "test",
+      "version": "1.0.0",
+      "path": "tests/job-title/1.0.0/cases.json",
+      "sha256": "b85f5e525afa29e2795d4dbdeb87bf4974c8227029a21df4c9704c677806db3b"
     },
     {
       "id": "page-classification",

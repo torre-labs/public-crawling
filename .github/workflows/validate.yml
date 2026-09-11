@@ -19,5 +19,6 @@ jobs:
       - run: python3 scripts/validate.py
       - run: python3 scripts/test_page_classification.py
       - run: python3 scripts/test_page_preclassification.py
+      - run: python3 scripts/test_job_title.py
       - run: python3 scripts/test_processing_contracts.py
       - run: python3 scripts/test_structured_job_prefill.py
