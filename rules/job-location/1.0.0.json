@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "inputSchema": "source-document/1.0.0",
+  "outputSchema": "job-location-extraction/1.0.0",
+  "purpose": "Find the work location of the job and convert it to Torre's place format without using company locations.",
+  "sourcePriority": [
+    "structured jobLocation, jobLocationType, and applicantLocationRequirements fields",
+    "the visible job location or workplace field near the job title",
+    "sentences that explicitly state where the role is based or where applicants may work"
+  ],
+  "inputPreparation": {
+    "keep": "Visible lines and structured job fields that mention the workplace, remote scope, country, region, or timezone.",
+    "remove": "Company headquarters, founding locations, general office lists, customer locations, travel destinations, and legal or application boilerplate.",
+    "exception": "Keep an office sentence only when it explicitly says this role works from that office.",
+    "evidence": "The app keeps the exact selected source lines as job-location evidence. The model does not create evidence text."
+  },
+  "ignoredAsJobLocation": [
+    "company headquarters",
+    "company office lists unless the job explicitly says the role may work from those offices",
+    "company founding location",
+    "customer, project, event, or travel destinations",
+    "locations mentioned only in equal-employment, visa, sponsorship, or work-authorization text",
+    "locations from a candidate's requested experience"
+  ],
+  "classification": {
+    "remote_anywhere": "The role is remote and has no explicit role-level country, city, state, region, or timezone restriction. This includes posts that explicitly say anywhere, worldwide, or global.",
+    "remote_countries": "The role is remote and explicitly limits work to one or more countries, states, or cities. Cities and states are later converted to their countries.",
+    "remote_timezones": "The role is remote and limits work only by a region or timezone. The source wording goes in scopeValues.",
+    "hybrid": "The role explicitly combines remote and in-person work and names its work location.",
+    "physical_location": "The role is on-site and names its work location.",
+    "unresolved": "The source does not say whether the role is remote, hybrid, or on-site, or its statements conflict. scopeValues stays empty."
+  },
+  "normalization": {
+    "remote_anywhere": {
+      "remote": true,
+      "anywhere": true,
+      "timezone": false,
+      "locations": "empty",
+      "timezones": "empty"
+    },
+    "remote_countries": {
+      "remote": true,
+      "anywhere": false,
+      "timezone": false,
+      "locations": "Resolve every source-backed job location to its country, then fill Torre countryCode, countryName, id, and numeric timezone from the public country catalog.",
+      "timezones": "empty"
+    },
+    "remote_timezones": {
+      "remote": true,
+      "anywhere": false,
+      "timezone": true,
+      "locations": "empty",
+      "timezones": "Convert the source-backed region or timezone to exactly two +/-HH:MM offsets using the public timezone catalog."
+    },
+    "hybrid": {
+      "remote": true,
+      "anywhere": false,
+      "timezone": false,
+      "locations": "Resolve each source-backed worksite through the approved Torre place resolver.",
+      "timezones": "empty"
+    },
+    "physical_location": {
+      "remote": false,
+      "anywhere": false,
+      "timezone": false,
+      "locations": "Resolve each source-backed worksite through the approved Torre place resolver.",
+      "timezones": "empty"
+    }
+  },
+  "safety": {
+    "modelExtractsSourceWordingOnly": true,
+    "modelReadsOnlySelectedJobLocationText": true,
+    "appBuildsTorreLocationObjects": true,
+    "appRejectsScopeValuesMissingFromSelectedText": true,
+    "appUsesPublicCountryRegionAndTimezoneCatalogs": true,
+    "companyLocationCannotFillJobLocation": true,
+    "unresolvedLocationStopsSubmission": true,
+    "finalPlaceRequiresSourceEvidence": true
+  }
+}

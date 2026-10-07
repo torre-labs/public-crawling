@@ -142,6 +142,17 @@
       "expectedErrors": ["opportunity.invalid_place"]
     },
     {
+      "id": "company-headquarters-cannot-evidence-job-location",
+      "sets": [
+        {"path": "jobEvidence.2.documentHash", "value": "eb98833b8b6d125317f15b5074cb386f0fcccd664c27497eeda25e820f32358d"},
+        {"path": "jobEvidence.2.blockId", "value": "company-location"},
+        {"path": "jobEvidence.2.quote", "value": "Bogotá, Colombia"},
+        {"path": "jobEvidence.2.start", "value": 14},
+        {"path": "jobEvidence.2.end", "value": 30}
+      ],
+      "expectedErrors": ["opportunity.place_evidence_not_job_source"]
+    },
+    {
       "id": "evidence-quote-does-not-match",
       "set": {"path": "jobEvidence.0.quote", "value": "Frontend Engineer"},
       "expectedErrors": ["evidence.quote_mismatch"]
