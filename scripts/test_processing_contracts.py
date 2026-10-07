@@ -126,7 +126,7 @@ def validate(submission: dict[str, Any]) -> list[str]:
     enrichment = submission.get("companyEnrichment")
     if enrichment:
         extraction = enrichment["extraction"]
-        threshold = load(ROOT / "rules/company-enrichment/1.0.0.json")["confidenceThreshold"]
+        threshold = load(ROOT / "rules/company-enrichment/1.1.0.json")["confidenceThreshold"]
         evidenced_fields = {item["fieldPath"] for item in enrichment["evidence"]}
         for field, score in extraction["confidence_scores"].items():
             if (

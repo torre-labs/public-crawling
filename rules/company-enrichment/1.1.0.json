@@ -1,0 +1,43 @@
+{
+  "version": "1.1.0",
+  "source": "Spider LLMExtractionProvider and Personal Crawling",
+  "confidenceThreshold": 0.6,
+  "rules": {
+    "reviewEveryField": true,
+    "includeEverySupportedOptionalField": true,
+    "everyAcceptedFieldNeedsExactEvidence": true,
+    "domain": {
+      "hostnameOnly": true,
+      "schemeOrPathForbidden": true,
+      "sharedAtsHostForbidden": true
+    },
+    "urls": {
+      "httpsRequired": true,
+      "queryAndFragmentForbidden": true
+    },
+    "linkedin_url": {
+      "companySchoolOrShowcaseOnly": true,
+      "personalProfileForbidden": true
+    },
+    "company_size": {
+      "requiresEmployeeOrTeamContext": true,
+      "numberAloneForbidden": true
+    },
+    "headquarters": {
+      "requiresCompanyLocationContext": true,
+      "jobLocationAloneForbidden": true
+    },
+    "industry": {
+      "mustDescribeCompany": true,
+      "jobSkillAloneForbidden": true
+    },
+    "description": {
+      "mustDescribeCompany": true,
+      "jobOrApplicationTextForbidden": true
+    },
+    "missingExtractionFields": "null",
+    "missingNormalizedFields": "omit",
+    "normalizedFieldsMustComeFromExtractionOrExactEvidence": true,
+    "organizationDraftMustBeBuiltDeterministicallyFromNormalizedFields": true
+  }
+}

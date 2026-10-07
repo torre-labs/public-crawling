@@ -1,7 +1,7 @@
 {
   "$schema": "./schemas/manifest.schema.json",
   "formatVersion": 1,
-  "release": "0.3.0-draft.1",
+  "release": "0.3.0-draft.2",
   "status": "draft",
   "artifacts": [
     {
@@ -126,23 +126,30 @@
     {
       "id": "company-enrichment-rules",
       "type": "rule",
-      "version": "1.0.0",
-      "path": "rules/company-enrichment/1.0.0.json",
-      "sha256": "7de88b1f78bf57e30f3256322ffafeec2da79948b8b4cfea0db81447a01f37f1"
+      "version": "1.1.0",
+      "path": "rules/company-enrichment/1.1.0.json",
+      "sha256": "3a26fbe571ac4282160099a10a2a24768b52e2d4ed92f3acd892cf143c97c74b"
     },
     {
       "id": "company-enrichment-system-prompt",
       "type": "prompt",
-      "version": "1.1.0",
-      "path": "prompts/company-enrichment/system-1.1.0.md",
-      "sha256": "89414907655a9314042d2da86e41c34f6f1a224ca66d677db2b99b914a3530fc"
+      "version": "1.2.0",
+      "path": "prompts/company-enrichment/system-1.2.0.md",
+      "sha256": "064c6dbc1a3e1bcb5cc56a63fcf5380d295aa2974efc99727e6fda23b0d208ca"
     },
     {
       "id": "company-enrichment-user-prompt",
       "type": "prompt",
+      "version": "1.2.0",
+      "path": "prompts/company-enrichment/user-1.2.0.md",
+      "sha256": "faabea2d601c65cbef95ba802969778333063347011f6405a3e2a30dc01def3c"
+    },
+    {
+      "id": "company-enrichment-tests",
+      "type": "test",
       "version": "1.1.0",
-      "path": "prompts/company-enrichment/user-1.1.0.md",
-      "sha256": "013665031cecdc8966a6ff58b74dfc302738023a1b23242187120c410a5c58ac"
+      "path": "tests/company-enrichment/1.1.0/cases.json",
+      "sha256": "107e3d7ca560bd04927b8e809c9d1732d690a891b8faf753f59ca9ba1e8acc1a"
     },
     {
       "id": "torre-organization-draft",
